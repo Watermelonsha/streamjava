@@ -1,0 +1,115 @@
+ import java.util.*;
+import java.util.stream.*;
+
+class Student {
+    String name;
+    String group;
+    double gpa;
+
+    Student(String name, String group, double gpa){
+        this.name = name;
+        this.group = group;
+        this.gpa = gpa;
+    }
+
+    public String toString(){
+        return name + " " + group + " " + gpa;
+    }
+}
+
+public class Main{
+
+    public static void main(String[] args) {
+
+        List<Integer> numbers = List.of(1,6,7,4,5,6,3,8,8,7);
+
+        List<String> words = List.of("helicopter","Shaurma","Watermelon","Cat");
+
+        List<Student> students = List.of(
+                new Student("Elaman","A2",3.7),
+                new Student("Tom","A1",3.1),
+                new Student("Jarry","A2",3.8),
+                new Student("Eegward Cullen","A1",3.6),
+                new Student("Aelita","A2",2.7)
+        );
+
+        //1 even numbers
+        List<Integer> evens = numbers.stream()
+                .filter(n -> n % 2 == 0)
+                .collect(Collectors.toList());
+
+        System.out.println("Even: " + evens);
+
+        //2 Uppercase
+        List<String> upper = words.stream()
+                .map(String::toUpperCase)
+                .collect(Collectors.toList());
+
+        System.out.println("Upper: " + upper);
+
+        //3 Count starting with a
+        long countA = words.stream()
+                .filter(s -> s.startsWith("a"))
+                .count();
+
+        System.out.println("Start with a: " + countA);
+
+        //4 Sort descending
+        List<Integer> sorted = numbers.stream()
+                .sorted(Comparator.reverseOrder())
+                .collect(Collectors.toList());
+
+        System.out.println("Sorted: " + sorted);
+
+        //5 max and min
+        int max = numbers.stream().max(Integer::compare).get();
+        int min = numbers.stream().min(Integer::compare).get();
+
+        System.out.println("Max: " + max);
+        System.out.println("Min: " + min);
+
+        //6 Remove duplicates
+        List<Integer> unique = numbers.stream()
+                .distinct()
+                .collect(Collectors.toList());
+
+        System.out.println("Unique: " + unique);
+
+        //7 Join strings
+        String joined = words.stream()
+                .collect(Collectors.joining(", "));
+
+        System.out.println("Joined: " + joined);
+
+        //8 Group students
+        Map<String,List<Student>> grouped =
+                students.stream()
+                        .collect(Collectors.groupingBy(s -> s.group));
+
+        System.out.println("Grouped: " + grouped);
+
+        //9 Average
+        double avg = students.stream()
+                .mapToDouble(s -> s.gpa)
+                .average()
+                .orElse(0);
+
+        System.out.println("Average GPA: " + avg);
+
+        //10 1stud gpa  > 3.5
+        Optional<Student> first =
+                students.stream()
+                        .filter(s -> s.gpa > 3.5)
+                        .findFirst();
+
+        System.out.println(" >3.5: " + first);
+
+        //11 countlowerv 3.5
+        long count = students.stream()
+                .filter(s -> s.gpa > 3.5)
+                .count();
+
+        System.out.println(" GPA >3.5: " + count);
+
+    }
+}
